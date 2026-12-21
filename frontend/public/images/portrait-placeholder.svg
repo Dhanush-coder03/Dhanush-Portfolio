@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+  <!-- Placeholder silhouette. Replace with your real cut-out portrait (PNG, transparent background). -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a5566"/>
+      <stop offset="1" stop-color="#2a2733"/>
+    </linearGradient>
+  </defs>
+  <circle cx="300" cy="270" r="128" fill="url(#g)"/>
+  <path d="M60 750c0-170 105-290 240-290s240 120 240 290z" fill="url(#g)"/>
+  <text x="300" y="300" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#8d8798" text-anchor="middle">YOUR PHOTO</text>
+</svg>

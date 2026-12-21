@@ -1,0 +1,10 @@
+# Netlify: set Base directory = frontend in the site settings (or deploy this folder)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Single-page app: /admin, /admin/projects … all serve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

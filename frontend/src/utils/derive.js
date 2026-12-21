@@ -1,0 +1,117 @@
+// Everything computed from the portfolio data lives here, so components stay
+// presentational and every number on the page comes from real entries.
+// createDerived(data) works on either source: API data or the local files.
+import { navLinks, SECTION_IDS } from '../data/site';
+
+const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+export const pad2 = (n) => String(n).padStart(2, '0');
+
+const PICK_COLORS = ['amber', 'red', 'blue', 'purple', 'green'];
+
+// Top Picks (max 10) built only from real entries (used for the local data)
+function computeTopPicks({ skillGenres, projects, achievements, certifications, experience }, skillUsage, certIssuers) {
+  const picks = [];
+  const languages = skillGenres.find((g) => g.id === 'languages')?.skills ?? [];
+  const primary = languages.find((s) => s.primary) ?? languages[0];
+  if (primary) {
+    const usage = skillUsage(primary.name);
+    picks.push({
+      label: 'Primary language',
+      title: primary.name,
+      stat: usage.projects.length ? `Used in ${usage.projects.length} original${usage.projects.length > 1 ? 's' : ''}` : 'The everyday language',
+    });
+  }
+  projects.forEach((p) => picks.push({ label: 'The original', title: p.title, stat: p.category.join(' · ') }));
+  achievements.forEach((a) => picks.push({ label: a.kicker, title: a.title, stat: a.issuer }));
+  if (certifications.length) {
+    picks.push({ label: 'Credentials', title: `${certifications.length} Certifications`, stat: certIssuers().slice(0, 3).join(' · ') });
+  }
+  if (experience[0]) picks.push({ label: 'On the job', title: experience[0].role, stat: experience[0].company });
+  return picks.slice(0, 10).map((p, i) => ({ ...p, rank: i + 1, color: PICK_COLORS[i % PICK_COLORS.length] }));
+}
+
+export function createDerived(data) {
+  const { person, education, experience, achievements, certifications, projects, skillGenres, seasons, episodes } = data;
+  const story = data.story ?? {};
+
+  // Where a skill shows up across projects + certifications
+  const skillUsage = (skillName) => ({
+    projects: projects.filter((p) => p.tech.some((t) => same(t, skillName))).map((p) => p.title),
+    certs: certifications.filter((c) => (c.skills ?? []).some((s) => same(s, skillName))).map((c) => c.title),
+  });
+
+  // Unique certificate issuers, for the Certified strip header
+  const certIssuers = () => [...new Set(certifications.map((c) => c.issuer))];
+
+  const topPicks = data.topPicks ?? computeTopPicks(data, skillUsage, certIssuers);
+
+  // Which sections have content to show
+  const SECTION_HAS_DATA = {
+    resume: education.length + experience.length + projects.length > 0,
+    moments: achievements.length + certifications.length > 0,
+    skills: skillGenres.some((g) => g.skills.length > 0),
+    originals: projects.length > 0,
+    about: Boolean(person.quote) || person.facts.length > 0,
+    journey: seasons.length > 0,
+    toppicks: topPicks.length > 0,
+    origin: (story.origin?.beats?.length ?? 0) > 0,
+    strengths: (story.strengths?.length ?? 0) > 0,
+    beyond: Boolean(story.beyond?.headline),
+    goals: (story.goals?.cards?.length ?? 0) > 0,
+  };
+
+  const isSectionAvailable = (id) => SECTION_HAS_DATA[id] ?? false;
+
+  // Sections in the order a profile should see them
+  const orderedSections = (order = SECTION_IDS) => order.filter(isSectionAvailable);
+
+  return {
+    topPicks,
+    skillUsage,
+    certIssuers,
+    isSectionAvailable,
+    orderedSections,
+
+    availableNav: () => navLinks.filter((l) => l.id === 'home' || isSectionAvailable(l.id)),
+
+    // Episodes sorted to match the profile's order, then numbered
+    orderedEpisodes: (order = SECTION_IDS) =>
+      orderedSections(order)
+        .map((id) => episodes.find((e) => e.section === id))
+        .filter(Boolean)
+        .map((episode, i) => ({ ...episode, number: pad2(i + 1) })),
+
+    // Hero metadata chips row
+    heroChips: () =>
+      [
+        person.since && `${person.since} – Present`,
+        person.degree,
+        projects.length > 0 && `${projects.length} Original${projects.length > 1 ? 's' : ''}`,
+        certifications.length > 0 && `${certifications.length} Certification${certifications.length > 1 ? 's' : ''}`,
+      ].filter(Boolean),
+
+    // Hero name split into plain + highlighted part
+    splitHeroName: () => {
+      const n = Math.min(person.nameHighlight || 0, person.firstName.length);
+      return n > 0 ? [person.firstName.slice(0, -n), person.firstName.slice(-n)] : [person.firstName, ''];
+    },
+
+    // Small stat boxes next to the resume (only real values)
+    resumeStats: () =>
+      [
+        education[0]?.score && {
+          value: education[0].score.replace(/^[A-Za-z ]+/, '').trim(),
+          label: education[0].score.match(/^[A-Za-z]+/)?.[0] ?? 'Score',
+        },
+        projects.length > 0 && { value: projects.length, label: 'Originals' },
+        certifications.length > 0 && { value: certifications.length, label: 'Certs' },
+        achievements.length > 0 && { value: achievements.length, label: 'Moments' },
+      ]
+        .filter(Boolean)
+        .slice(0, 3),
+
+    // One "Label: a, b, c" line per genre for the resume's skills block
+    resumeSkillLines: () =>
+      skillGenres.filter((g) => g.skills.length).map((g) => ({ label: g.name, value: g.skills.map((s) => s.name).join(', ') })),
+  };
+}

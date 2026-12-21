@@ -1,0 +1,79 @@
+import { useState } from 'react';
+import { FaPlay, FaRedo } from 'react-icons/fa';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { usePortfolioData } from '../../hooks/usePortfolioData';
+import { mailtoLink } from '../../utils/links';
+import { useInView } from '../../hooks/useInView';
+import Brand from '../ui/Brand';
+import ContactForm from '../ContactForm';
+
+const HEADLINE = 'TO BE CONTINUED...';
+const YEAR = new Date().getFullYear();
+
+// 12. Finale: letter-by-letter "TO BE CONTINUED...", contact actions, footer.
+export default function Finale({ onReplay }) {
+  const { person } = usePortfolioData();
+  const OUTLINKS = [
+    { label: 'LinkedIn', href: person.linkedin },
+    { label: 'GitHub', href: person.github },
+    { label: 'Email', href: person.email && `mailto:${person.email}` },
+  ].filter((l) => l.href);
+  const [ref, inView] = useInView();
+  const [formOpen, setFormOpen] = useState(false);
+
+  const watchAgain = () => window.scrollTo({ top: 0 });
+
+  return (
+    <footer id="finale" className={`finale ${inView ? 'is-in' : ''}`} ref={ref}>
+      <span className="finale__glow" aria-hidden="true" />
+      <p className="eyebrow eyebrow--center">The Next Episode</p>
+      <h2 className="tbc" aria-label="To be continued">
+        {[...HEADLINE].map((ch, i) => (
+          <span key={i} style={{ '--i': i }} aria-hidden="true">
+            {ch === ' ' ? ' ' : ch}
+          </span>
+        ))}
+      </h2>
+      <span className="finale__horizon" aria-hidden="true" />
+
+      <p className="finale__name">{person.displayName}</p>
+      <p className="finale__role">{person.role}</p>
+
+      <div className="finale__actions">
+        {person.email && (
+          <a className="pill pill--glow" href={mailtoLink(person.email, "Let's build something")}>
+            <FaPlay aria-hidden="true" /> Let&apos;s build
+          </a>
+        )}
+        {OUTLINKS.map((l) => (
+          <a key={l.label} className="pill pill--outline" href={l.href} target={l.label === 'Email' ? undefined : '_blank'} rel="noopener noreferrer">
+            {l.label} <FiArrowUpRight aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+
+      <div className="finale__links">
+        <button type="button" onClick={watchAgain}>
+          <FaRedo aria-hidden="true" /> Watch again
+        </button>
+        <button type="button" onClick={onReplay}>
+          <FaPlay aria-hidden="true" /> Replay opening
+        </button>
+        {person.email && (
+          <button type="button" onClick={() => setFormOpen((o) => !o)} aria-expanded={formOpen} aria-controls="contact-form">
+            ✉ Write to me
+          </button>
+        )}
+      </div>
+
+      {formOpen && <ContactForm />}
+
+      <div className="finale__foot">
+        <Brand size="sm" />
+        <p>
+          © {YEAR} {person.displayName}. A personal, streaming-inspired portfolio. Not affiliated with any streaming service.
+        </p>
+      </div>
+    </footer>
+  );
+}
