@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { FaPlay, FaRedo } from 'react-icons/fa';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { usePortfolioData } from '../../hooks/usePortfolioData';
-import { mailtoLink } from '../../utils/links';
 import { useInView } from '../../hooks/useInView';
 import Brand from '../ui/Brand';
 import ContactForm from '../ContactForm';
@@ -22,6 +21,10 @@ export default function Finale({ onReplay }) {
   const [formOpen, setFormOpen] = useState(false);
 
   const watchAgain = () => window.scrollTo({ top: 0 });
+  const openContact = () => {
+    setFormOpen(true);
+    setTimeout(() => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+  };
 
   return (
     <footer id="finale" className={`finale ${inView ? 'is-in' : ''}`} ref={ref}>
@@ -41,9 +44,9 @@ export default function Finale({ onReplay }) {
 
       <div className="finale__actions">
         {person.email && (
-          <a className="pill pill--glow" href={mailtoLink(person.email, "Let's build something")}>
+          <button type="button" className="pill pill--glow" onClick={openContact} aria-expanded={formOpen} aria-controls="contact-form">
             <FaPlay aria-hidden="true" /> Let&apos;s build
-          </a>
+          </button>
         )}
         {OUTLINKS.map((l) => (
           <a key={l.label} className="pill pill--outline" href={l.href} target={l.label === 'Email' ? undefined : '_blank'} rel="noopener noreferrer">

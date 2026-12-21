@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { hasApi, sendContact } from '../services/api';
 import { mailtoLink } from '../utils/links';
 
-const INITIAL_VALUES = { name: '', email: '', message: '', website: '' }; // website = honeypot
+const INITIAL_VALUES = { name: '', email: '', phone: '', message: '', website: '' }; // website = honeypot
 
 // Contact form state. Sends to the backend (POST /api/contact, lands in the
 // admin inbox). If the API can't be reached, it falls back to opening the
@@ -20,7 +20,7 @@ export function useContactForm({ email }) {
   const openMailApp = useCallback(() => {
     if (!email) return setStatus('error');
     const subject = `Portfolio enquiry from ${values.name}`;
-    const body = `${values.message}\n\n${values.name} (${values.email})`;
+    const body = `${values.message}\n\nName: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}`;
     window.location.href = mailtoLink(email, subject, body);
     setStatus('mailto');
   }, [email, values]);

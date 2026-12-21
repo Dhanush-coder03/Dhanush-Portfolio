@@ -21,7 +21,8 @@ const contactLimiter = rateLimit({
 const contactSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(120),
   email: z.string().trim().toLowerCase().email('Enter a valid email').max(200),
-  message: z.string().trim().min(10, 'Message must be at least 10 characters').max(5000),
+  phone: z.string().trim().min(5, 'Phone number is required').max(30),
+  message: z.string().trim().min(10, 'About must be at least 10 characters').max(5000),
   website: z.string().max(200).optional().default(''), // honeypot
 });
 router.post('/contact', contactLimiter, validate(contactSchema), postContact);

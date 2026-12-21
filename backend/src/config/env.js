@@ -63,4 +63,11 @@ export const env = Object.freeze({
   COOKIE_SAMESITE,
   STORAGE_DRIVER,
   CLOUDINARY: Object.freeze({ ...cld, folder: raw.CLOUDINARY_FOLDER || 'portfolio' }),
+  SMTP: Object.freeze({
+    host: raw.SMTP_HOST || 'smtp.gmail.com',
+    port: Number(raw.SMTP_PORT || 465),
+    user: raw.SMTP_USER || '',
+    pass: raw.SMTP_PASS || '',
+    to: raw.CONTACT_TO_EMAIL || raw.SMTP_USER || 'dhanusjd@gmail.com',
+  }),
 });

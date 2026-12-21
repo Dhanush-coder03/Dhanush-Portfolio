@@ -25,7 +25,11 @@ export default function ContactForm() {
         <input name="email" type="email" autoComplete="email" required maxLength={200} value={values.email} onChange={handleChange} />
       </label>
       <label className="cform__full">
-        <span>Message</span>
+        <span>Phone</span>
+        <input name="phone" type="tel" autoComplete="tel" required maxLength={30} value={values.phone} onChange={handleChange} />
+      </label>
+      <label className="cform__full">
+        <span>About</span>
         <textarea name="message" rows="4" required minLength={10} maxLength={5000} value={values.message} onChange={handleChange} />
       </label>
       {/* Honeypot: invisible to people, irresistible to bots. Filled = silently dropped. */}
@@ -35,7 +39,7 @@ export default function ContactForm() {
       </label>
       <div className="cform__foot">
         <button type="submit" className="pill pill--glow" disabled={status === 'sending'}>
-          Send message
+          Send
         </button>
         <p role="status" aria-live="polite">
           {errorText || STATUS_TEXT[status]}

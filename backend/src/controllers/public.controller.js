@@ -2,6 +2,7 @@
 import { Message, PAYLOAD_KEYS, Profile, RESOURCES } from '../models/index.js';
 import { HttpError } from '../middleware/error.js';
 import { cached } from '../utils/publicCache.js';
+import { sendContactEmail } from '../services/mailer.js';
 
 const SORT = { order: 1, createdAt: 1 };
 
@@ -39,8 +40,11 @@ async function buildAll() {
 // POST /api/contact: saved to the admin inbox. `website` is a honeypot field
 // hidden from humans; bots that fill it get a fake success and nothing is stored.
 export async function postContact(req, res) {
-  const { name, email, message, website } = req.body;
+  const { name, email, phone, message, website } = req.body;
   if (website) return res.status(201).json({ ok: true });
-  await Message.create({ name, email, message });
+  await Message.create({ name, email, phone, message });
+  await sendContactEmail({ name, email, phone, message }).catch((err) => {
+    console.error('[mail] failed to send contact email:', err.message);
+  });
   res.status(201).json({ ok: true });
 }

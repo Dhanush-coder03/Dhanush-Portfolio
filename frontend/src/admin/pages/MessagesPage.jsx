@@ -34,7 +34,7 @@ export default function MessagesPage() {
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return (messages ?? []).filter(
-      (m) => (filter === 'all' || !m.read) && (!q || `${m.name} ${m.email} ${m.message}`.toLowerCase().includes(q)),
+      (m) => (filter === 'all' || !m.read) && (!q || `${m.name} ${m.email} ${m.phone || ''} ${m.message}`.toLowerCase().includes(q)),
     );
   }, [messages, filter, query]);
   const unread = (messages ?? []).filter((m) => !m.read).length;
@@ -144,6 +144,13 @@ export default function MessagesPage() {
                   <a href={`mailto:${open.email}`} className="adm-muted">
                     {open.email}
                   </a>
+                  {open.phone && (
+                    <div className="adm-muted">
+                      <a href={`tel:${open.phone}`} className="adm-muted">
+                        {open.phone}
+                      </a>
+                    </div>
+                  )}
                 </div>
                 <time className="adm-muted" dateTime={open.createdAt}>
                   {new Date(open.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}

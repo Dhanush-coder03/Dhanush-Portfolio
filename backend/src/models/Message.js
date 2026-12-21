@@ -6,6 +6,7 @@ const messageSchema = new mongoose.Schema(
   {
     name: str(120, { required: true }),
     email: str(200, { required: true, lowercase: true }),
+    phone: str(30, { default: '' }),
     message: str(5000, { required: true }),
     read: { type: Boolean, default: false, index: true },
   },

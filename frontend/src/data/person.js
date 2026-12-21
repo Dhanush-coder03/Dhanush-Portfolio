@@ -31,7 +31,7 @@ export const person = {
     "I'm Dhanush S, a Full Stack Web and Mobile Developer currently working at Circuitpoint. My journey began in financial operations and evolved into software engineering through curiosity, dedication, and hands-on development. Today, I build web and mobile applications that simplify complex business processes and solve real-world problems.",
   tagline: 'From processing data to building the systems that power it.',
   portrait: './images/dhanush-portrait.webp', // About card + "Who's watching?" tile
-  resumeUrl: '', // TODO: add public/resume.pdf then set './resume.pdf' (resume buttons appear)
+  resumeUrl: './resume.pdf',
   location: 'Tiruppur, Tamil Nadu, India',
   email: 'dhanusjd@gmail.com',
   linkedin: 'https://www.linkedin.com/in/dhanush033',
