@@ -20,7 +20,21 @@ function OriginalPanel({ project }) {
       <div className="orig__body">
         <p className="orig__cat">{project.category.join(' · ')}</p>
         <h3 className="orig__title">{project.title}</h3>
-        <p className="orig__desc">{project.description}</p>
+        {project.roles?.length > 0 && (
+          <div className="orig__roles">
+            {project.roles.map((r) => (
+              <p key={r}>{r}</p>
+            ))}
+          </div>
+        )}
+        <p className="orig__desc">{project.expandedDescription || project.description}</p>
+        {project.expandedBullets?.length > 0 && (
+          <ul className="rs-bullets orig__bullets">
+            {project.expandedBullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        )}
         <ul className="orig__tech" aria-label="Tech used">
           {project.tech.map((t) => (
             <li key={t}>{t}</li>

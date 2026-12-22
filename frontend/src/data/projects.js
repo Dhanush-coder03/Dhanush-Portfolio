@@ -34,12 +34,37 @@ export const projects = [
     art: 'card',
   },
   {
+    id: 'multi-vendor-platform',
+    title: 'Multi-Vendor Business Platform',
+    category: ['Multi-Vendor Platform', 'Full Stack', 'Circuitpoint'],
+    year: '2026',
+    roles: [
+      'Project Lead — E-Commerce & Job Portal',
+      'Backend Contributor — Business Setup, Authentication, Billing & Supplier Management',
+    ],
+    description:
+      'I led development of the e-commerce and job portal modules for a multi-vendor platform at Circuitpoint. Businesses use the platform to sell products and recruit staff. I also contributed to the backend APIs for business setup, user authentication, billing and supplier management.',
+    expandedDescription:
+      'The platform lets businesses set up their stores, manage product catalogues and orders, and hire staff. My work covered two areas. I led the development of the storefront and recruitment modules, and I contributed to the backend services that support business operations.',
+    expandedBullets: [
+      'E-commerce. I led development of product search, catalogue filters, customer enquiries and order tracking. I also worked on synchronising product data across stores and improving technical SEO.',
+      'Job portal. I led development of the hiring workflow, from posting vacancies and reviewing applications to scheduling interviews, extending offers and recording hiring decisions.',
+      'Business services. I contributed to the backend APIs that handle business and store setup, account login, billing and supplier records.',
+    ],
+    tech: ['React.js', 'Node.js', 'TypeScript', 'MySQL', 'REST APIs'],
+    link: '',
+    repo: '',
+    theme: 'purple',
+    art: 'nodes',
+  },
+  {
     id: 'electronics-store',
     title: 'Electronics E-Commerce Platform',
-    category: ['E-Commerce', 'Shopping', 'Full Stack'],
+    category: ['Multi-Vendor Platform Module', 'E-Commerce', 'Full Stack'],
     year: '2026',
+    roles: ['Project Lead'],
     description:
-      'An electronics store with dynamic product catalogues, advanced filtering, product enquiries, order management, database synchronisation and technical SEO.',
+      'I led development of the electronics storefront, including product search and filtering, customer enquiries, order tracking, catalogue synchronisation and technical SEO.',
     tech: ['React.js', 'Node.js', 'TypeScript', 'MySQL', 'Technical SEO'],
     link: '', // TODO: live website URL
     repo: '',
@@ -49,10 +74,11 @@ export const projects = [
   {
     id: 'job-portal',
     title: 'Job Portal Management System',
-    category: ['Recruitment', 'Enterprise', 'Automation'],
+    category: ['Multi-Vendor Platform Module', 'Recruitment', 'Enterprise'],
     year: '2026',
+    roles: ['Project Lead'],
     description:
-      'An end-to-end recruitment platform that manages the hiring journey, from job applications and candidate shortlisting to interviews, offers and hiring.',
+      'I led development of a recruitment portal that helps businesses post jobs, shortlist applicants, schedule interviews, issue offers and track candidates through hiring.',
     tech: ['React.js', 'Node.js', 'TypeScript', 'MySQL'],
     link: '',
     repo: '',

@@ -3,6 +3,7 @@
 // identically whichever source the data came from.
 import { assetUrl } from '../services/api';
 import { person as localPerson } from './person';
+import { projects as localProjects } from './projects';
 import { SECTION_IDS, profiles as localProfiles } from './site';
 import { story } from './story';
 
@@ -101,19 +102,26 @@ export function adaptApiData(all) {
       url: c.credentialUrl || '',
       skills: list(c.skills),
     })),
-    projects: list(all.projects).map((p) => ({
-      id: p.slug || p.id,
-      title: p.title,
-      category: list(p.category),
-      year: p.year,
-      description: p.description,
-      tech: list(p.techStack),
-      link: p.liveUrl || '',
-      repo: p.githubUrl || '',
-      theme: p.theme,
-      art: p.art,
-      image: p.image?.url ? { ...p.image, url: assetUrl(p.image.url) } : null,
-    })),
+    projects: list(all.projects).map((p) => {
+      const slug = p.slug || p.id;
+      const localMatch = localProjects.find((lp) => lp.id === slug || lp.title === p.title);
+      return {
+        id: slug,
+        title: p.title,
+        category: list(p.category),
+        year: p.year,
+        roles: p.roles?.length ? p.roles : localMatch?.roles || [],
+        description: p.description,
+        expandedDescription: p.expandedDescription || localMatch?.expandedDescription || '',
+        expandedBullets: p.expandedBullets?.length ? p.expandedBullets : localMatch?.expandedBullets || [],
+        tech: list(p.techStack),
+        link: p.liveUrl || '',
+        repo: p.githubUrl || '',
+        theme: p.theme,
+        art: p.art,
+        image: p.image?.url ? { ...p.image, url: assetUrl(p.image.url) } : null,
+      };
+    }),
     skillGenres: list(all.skills).map((g) => ({
       id: g.key || g.id,
       name: g.name,

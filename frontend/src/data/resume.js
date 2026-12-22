@@ -20,10 +20,8 @@ export const experience = [
     dates: 'May 2026 – Present',
     location: 'Neelambur, Coimbatore',
     bullets: [
-      'Develop responsive web applications with React.js and REST APIs with Node.js and TypeScript.',
-      'Build recruitment and job management workflows, and e-commerce product and order management.',
-      'Manage MySQL databases and data synchronisation; implement technical SEO and performance optimisation.',
-      'Handle production deployment and live issues.',
+      'Lead development of the e-commerce and job portal modules for a multi-vendor business platform.',
+      'Contribute to backend APIs for business setup, user authentication, billing and supplier management.',
     ],
   },
   {

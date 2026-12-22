@@ -75,6 +75,7 @@ export default function FullStory() {
                         </strong>
                         <span className="rs-date">{x.dates}</span>
                       </p>
+                      {x.location && <p className="rs-sub">{x.location}</p>}
                       <ul className="rs-bullets">
                         {x.bullets.map((b) => (
                           <li key={b}>{b}</li>
@@ -94,6 +95,11 @@ export default function FullStory() {
                         <span className="rs-date">{p.year}</span>
                       </p>
                       <p className="rs-sub">{p.tech.join(', ')}</p>
+                      {p.roles?.map((r) => (
+                        <p className="rs-sub" key={r}>
+                          {r}
+                        </p>
+                      ))}
                       <ul className="rs-bullets">
                         <li>{p.description}</li>
                       </ul>

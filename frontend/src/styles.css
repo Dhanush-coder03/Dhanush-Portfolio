@@ -1774,9 +1774,23 @@ a.cert:hover {
   color: var(--cream);
   text-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
 }
+.orig__roles {
+  margin: -0.2rem 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
 .orig__desc {
   max-width: 52ch;
   color: #ddd8e6;
+}
+.orig__bullets {
+  margin-top: 0.7rem;
+  max-width: 56ch;
+  font-size: 0.86rem;
 }
 .orig__tech {
   display: flex;

@@ -47,7 +47,10 @@ export const Project = make('Project', {
   slug: str(140, { index: true }),
   category: [{ type: String, trim: true, maxlength: 40 }],
   year: str(20), // "2026" or a range like "2025–2026"
+  roles: [{ type: String, trim: true, maxlength: 160 }],
   description: str(1000),
+  expandedDescription: str(1500),
+  expandedBullets: [{ type: String, trim: true, maxlength: 500 }],
   techStack: [{ type: String, trim: true, maxlength: 40 }],
   liveUrl: url(500),
   githubUrl: url(500),
