@@ -28,7 +28,7 @@ export const person = {
   since: 2023, // "2023 – Present"
   degree: 'B.Sc. IT',
   summary:
-    "I'm Dhanush S, a Full Stack Web and Mobile Developer currently working at Circuitpoint. My journey began in financial operations and evolved into software engineering through curiosity, dedication, and hands-on development. Today, I build web and mobile applications that simplify complex business processes and solve real-world problems.",
+    "I’m Dhanush S, a software engineer at Circuitpoint. I lead development of the e-commerce and recruitment modules for a multi-vendor platform. My earlier work includes government data sharing, logistics billing and Flutter apps for schools.",
   tagline: 'From processing data to building the systems that power it.',
   portrait: './images/dhanush-portrait.webp', // About card + "Who's watching?" tile
   resumeUrl: './resume.pdf',

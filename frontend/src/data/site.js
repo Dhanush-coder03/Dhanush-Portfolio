@@ -57,7 +57,7 @@ export const profiles = [
 
 // Continue Exploring cards: one per section
 export const episodes = [
-  { section: 'resume', title: 'The Full Story', description: 'Every episode, on one page.', glyph: 'CV', color: 'purple' },
+  { section: 'resume', title: 'The Full Story', description: 'Experience, skills and selected projects.', glyph: 'CV', color: 'purple' },
   { section: 'moments', title: 'Milestones', description: 'Top moments & credentials.', glyph: '★', color: 'red' },
   { section: 'skills', title: 'Tech Universe', description: 'The stack, by genre.', glyph: '{ }', color: 'blue' },
   { section: 'originals', title: 'My Originals', description: 'Projects I designed & built.', glyph: '</>', color: 'red' },

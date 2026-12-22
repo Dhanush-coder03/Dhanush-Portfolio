@@ -32,22 +32,22 @@ export default function Rail({
       {toolbar && (
         <div className="rail__toolbar">
           {toolbar}
-          <div className="rail__controls">
-            {pages > 1 && (
+          {pages > 1 && (
+            <div className="rail__controls">
               <span className="rail__dots" aria-hidden="true">
                 {Array.from({ length: pages }, (_, i) => (
                   <span key={i} className={i === page ? 'is-on' : ''} />
                 ))}
               </span>
-            )}
-            {prevButton}
-            {nextButton}
-          </div>
+              {prevButton}
+              {nextButton}
+            </div>
+          )}
         </div>
       )}
 
       <div className="rail__viewport">
-        {!toolbar && prevButton}
+        {!toolbar && pages > 1 && prevButton}
         <ul className="rail__track" ref={trackRef} onPointerDown={onPointerDown} aria-label={label}>
           {items.map((item, i) => (
             <li className="rail__item" key={getKey(item, i)} style={{ '--i': i }}>
@@ -55,7 +55,7 @@ export default function Rail({
             </li>
           ))}
         </ul>
-        {!toolbar && nextButton}
+        {!toolbar && pages > 1 && nextButton}
       </div>
 
       {scrubber && <Scrubber label={scrubber} progress={rail.progress} onSeek={rail.scrollToProgress} />}

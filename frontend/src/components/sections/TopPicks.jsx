@@ -4,8 +4,8 @@ import Reveal from '../ui/Reveal';
 import Rail from '../ui/Rail';
 
 function PickCard({ pick }) {
-  return (
-    <article className="pick" aria-label={`Number ${pick.rank}: ${pick.title}`}>
+  const content = (
+    <>
       <span className="pick__rank" aria-hidden="true">
         {pick.rank}
       </span>
@@ -14,6 +14,20 @@ function PickCard({ pick }) {
         <h3 className="pick__title">{pick.title}</h3>
         <p className="pick__stat">{pick.stat}</p>
       </div>
+    </>
+  );
+
+  if (pick.projectId) {
+    return (
+      <a className="pick pick--link" href={`#orig-${pick.projectId}`} aria-label={`Number ${pick.rank}: ${pick.title}`}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <article className="pick" aria-label={`Number ${pick.rank}: ${pick.title}`}>
+      {content}
     </article>
   );
 }

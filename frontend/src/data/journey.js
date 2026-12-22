@@ -28,9 +28,9 @@ export const seasons = [
     episodes: [
       {
         title: 'Life Beyond Coding',
-        tag: 'Executive · CAMS',
+        tag: 'Executive – Mutual Fund Operations · CAMS, Coimbatore',
         summary:
-          'Mutual fund data processing and validation, financial reporting, compliance verification and data quality. It taught me discipline, responsibility, attention to detail and the importance of understanding business requirements.',
+          'Checked mutual fund records for accuracy and compliance, and prepared financial reports. It taught me discipline, attention to detail and how business operations work.',
         chips: ['Data Validation', 'Reporting', 'Compliance'],
         color: 'blue',
       },
@@ -60,10 +60,10 @@ export const seasons = [
     episodes: [
       {
         title: 'Becoming a Developer',
-        tag: 'Flutter Developer Intern · Glacier Technologies, Coimbatore',
+        tag: 'Mobile App Developer Intern · Glacier Technologies, Coimbatore',
         summary:
-          'Cross-platform mobile apps with REST API integration, Firebase authentication, Provider state management, local storage and responsive mobile UI.',
-        chips: ['Flutter', 'REST APIs', 'Provider'],
+          'Built Flutter product screens, cart features and reusable UI widgets with REST API integration, Firebase Authentication and Provider state management.',
+        chips: ['Flutter', 'Firebase Auth', 'Provider'],
         color: 'green',
       },
     ],
@@ -76,10 +76,10 @@ export const seasons = [
     episodes: [
       {
         title: 'Expanding the Universe',
-        tag: 'Mobile and Web Full Stack Developer · Gotoz',
+        tag: 'Mobile and Web Full Stack Developer · GotoZ Techno Solutions, Erode',
         summary:
-          'Grew from mobile into full-stack web: Flutter apps, React.js and Next.js, backend APIs, database integration, business workflows, debugging and deployment.',
-        chips: ['React.js', 'Next.js', 'Node.js'],
+          'Contributed to SDB National Data Marketplace, built KNXT logistics accounting and billing interfaces, and maintained the Flutter school parent app with live trip updates and notifications.',
+        chips: ['React.js', 'Next.js', 'Flutter'],
         color: 'blue',
       },
     ],
@@ -94,7 +94,7 @@ export const seasons = [
         title: 'Building for the Real World',
         tag: 'Web Developer · Circuitpoint, Neelambur, Coimbatore',
         summary:
-          'Building and maintaining full-stack web applications across recruitment and e-commerce platforms: responsive React.js frontends, Node.js and TypeScript REST APIs, job management workflows, product and order management, MySQL data synchronisation, technical SEO, performance optimisation and production deployment.',
+          'Leading development of the E-Commerce and Job Portal modules for a multi-vendor business platform, while contributing to shared backend APIs for billing, business setup, authentication and supplier management.',
         chips: ['React.js', 'TypeScript', 'MySQL'],
         color: 'red',
       },

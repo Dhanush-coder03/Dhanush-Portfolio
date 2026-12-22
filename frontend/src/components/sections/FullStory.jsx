@@ -13,11 +13,33 @@ function Block({ title, children }) {
   );
 }
 
+function ProjectEntries({ items }) {
+  return items.map((p) => (
+    <div className="rs-entry" key={p.id}>
+      <p className="rs-row">
+        <strong>{p.title}</strong>
+        <span className="rs-date">{p.year}</span>
+      </p>
+      <p className="rs-sub">{p.tech.join(', ')}</p>
+      {p.roles?.map((r) => (
+        <p className="rs-sub" key={r}>
+          {r}
+        </p>
+      ))}
+      <ul className="rs-bullets">
+        <li>{p.description}</li>
+      </ul>
+    </div>
+  ));
+}
+
 // 5. "The Full Story": the resume typeset as a dark screenplay page.
 export default function FullStory() {
   const { person, achievements, certifications, education, experience, projects, derived } = usePortfolioData();
   const STATS = derived.resumeStats();
   const SKILL_LINES = derived.resumeSkillLines();
+  const professionalProjects = projects.filter((p) => p.collection === 'professional');
+  const freelanceProjects = projects.filter((p) => p.collection === 'freelance');
   return (
     <section id="resume" className="sec" aria-labelledby="resume-title">
       <SectionHeading id="resume-title" eyebrow="The Screenplay" title="The Full Story" />
@@ -48,6 +70,12 @@ export default function FullStory() {
 
           <div className="resume__cols">
             <div>
+              {person.summary && (
+                <Block title="Professional Summary">
+                  <p className="rs-summary">{person.summary}</p>
+                </Block>
+              )}
+
               {education.length > 0 && (
                 <Block title="Education">
                   {education.map((e) => (
@@ -86,25 +114,15 @@ export default function FullStory() {
                 </Block>
               )}
 
-              {projects.length > 0 && (
-                <Block title="Projects">
-                  {projects.map((p) => (
-                    <div className="rs-entry" key={p.id}>
-                      <p className="rs-row">
-                        <strong>{p.title}</strong>
-                        <span className="rs-date">{p.year}</span>
-                      </p>
-                      <p className="rs-sub">{p.tech.join(', ')}</p>
-                      {p.roles?.map((r) => (
-                        <p className="rs-sub" key={r}>
-                          {r}
-                        </p>
-                      ))}
-                      <ul className="rs-bullets">
-                        <li>{p.description}</li>
-                      </ul>
-                    </div>
-                  ))}
+              {professionalProjects.length > 0 && (
+                <Block title="Professional Projects">
+                  <ProjectEntries items={professionalProjects} />
+                </Block>
+              )}
+
+              {freelanceProjects.length > 0 && (
+                <Block title="Freelance Projects">
+                  <ProjectEntries items={freelanceProjects} />
                 </Block>
               )}
             </div>
@@ -141,8 +159,8 @@ export default function FullStory() {
         </Reveal>
 
         <Reveal as="aside" className="story__side">
-          <p className="serif story__lead">Every episode, on one page.</p>
-          <p className="story__text">Education, experience, projects, achievements and certifications in one place.</p>
+          <p className="serif story__lead">Experience, skills and selected projects.</p>
+          <p className="story__text">Professional summary, work history, selected projects, skills and education.</p>
           {person.resumeUrl && (
             <div className="story__buttons">
               <a className="sbtn sbtn--cream" href={person.resumeUrl} target="_blank" rel="noopener noreferrer">

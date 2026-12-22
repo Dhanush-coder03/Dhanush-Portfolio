@@ -8,9 +8,17 @@ export const pad2 = (n) => String(n).padStart(2, '0');
 
 const PICK_COLORS = ['amber', 'red', 'blue', 'purple', 'green'];
 
-// Top Picks (max 10) built only from real entries (used for the local data)
+const PRIORITY_PROJECT_IDS = ['data-marketplace', 'multi-vendor-platform', 'knxt-logistics', 'rafi-finance', 'candy-crafts'];
+
+// Top Picks (max 10) built from real entries, prioritising the 5 featured projects.
 function computeTopPicks({ skillGenres, projects, achievements, certifications, experience }, skillUsage, certIssuers) {
   const picks = [];
+  const byId = new Map(projects.map((p) => [p.id, p]));
+  PRIORITY_PROJECT_IDS.forEach((id) => {
+    const p = byId.get(id);
+    if (p) picks.push({ label: p.badge || 'Selected Project', title: p.title, stat: p.category.join(' · '), projectId: p.id });
+  });
+
   const languages = skillGenres.find((g) => g.id === 'languages')?.skills ?? [];
   const primary = languages.find((s) => s.primary) ?? languages[0];
   if (primary) {
@@ -21,12 +29,14 @@ function computeTopPicks({ skillGenres, projects, achievements, certifications, 
       stat: usage.projects.length ? `Used in ${usage.projects.length} original${usage.projects.length > 1 ? 's' : ''}` : 'The everyday language',
     });
   }
-  projects.forEach((p) => picks.push({ label: 'The original', title: p.title, stat: p.category.join(' · ') }));
+  if (experience[0]) picks.push({ label: 'On the job', title: experience[0].role, stat: experience[0].company });
+  projects
+    .filter((p) => !PRIORITY_PROJECT_IDS.includes(p.id))
+    .forEach((p) => picks.push({ label: p.badge || 'The original', title: p.title, stat: p.category.join(' · '), projectId: p.id }));
   achievements.forEach((a) => picks.push({ label: a.kicker, title: a.title, stat: a.issuer }));
   if (certifications.length) {
     picks.push({ label: 'Credentials', title: `${certifications.length} Certifications`, stat: certIssuers().slice(0, 3).join(' · ') });
   }
-  if (experience[0]) picks.push({ label: 'On the job', title: experience[0].role, stat: experience[0].company });
   return picks.slice(0, 10).map((p, i) => ({ ...p, rank: i + 1, color: PICK_COLORS[i % PICK_COLORS.length] }));
 }
 
@@ -43,7 +53,15 @@ export function createDerived(data) {
   // Unique certificate issuers, for the Certified strip header
   const certIssuers = () => [...new Set(certifications.map((c) => c.issuer))];
 
-  const topPicks = data.topPicks ?? computeTopPicks(data, skillUsage, certIssuers);
+  const uniqueProjects = Array.from(new Map(projects.map((p) => [p.id, p])).values());
+  const projectCounts = {
+    total: uniqueProjects.length,
+    professional: uniqueProjects.filter((p) => p.collection === 'professional').length,
+    freelance: uniqueProjects.filter((p) => p.collection === 'freelance').length,
+    more: uniqueProjects.filter((p) => p.collection === 'more').length,
+  };
+
+  const topPicks = computeTopPicks(data, skillUsage, certIssuers);
 
   // Which sections have content to show
   const SECTION_HAS_DATA = {
@@ -67,6 +85,7 @@ export function createDerived(data) {
 
   return {
     topPicks,
+    projectCounts,
     skillUsage,
     certIssuers,
     isSectionAvailable,
@@ -86,7 +105,7 @@ export function createDerived(data) {
       [
         person.since && `${person.since} – Present`,
         person.degree,
-        projects.length > 0 && `${projects.length} Original${projects.length > 1 ? 's' : ''}`,
+        projectCounts.total > 0 && `${projectCounts.total} Original${projectCounts.total > 1 ? 's' : ''}`,
         certifications.length > 0 && `${certifications.length} Certification${certifications.length > 1 ? 's' : ''}`,
       ].filter(Boolean),
 
@@ -103,7 +122,7 @@ export function createDerived(data) {
           value: education[0].score.replace(/^[A-Za-z ]+/, '').trim(),
           label: education[0].score.match(/^[A-Za-z]+/)?.[0] ?? 'Score',
         },
-        projects.length > 0 && { value: projects.length, label: 'Originals' },
+        projectCounts.total > 0 && { value: projectCounts.total, label: 'Originals' },
         certifications.length > 0 && { value: certifications.length, label: 'Certs' },
         achievements.length > 0 && { value: achievements.length, label: 'Moments' },
       ]
