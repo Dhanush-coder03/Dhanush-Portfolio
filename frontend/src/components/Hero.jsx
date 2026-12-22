@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FaDownload, FaInfo, FaPlay } from 'react-icons/fa';
 import { usePortfolioData } from '../hooks/usePortfolioData';
+import { person as localPerson } from '../data/person';
 import Brand from './ui/Brand';
 
 // 3. Hero billboard: solid-red name, metadata chips, summary, actions,
@@ -47,7 +48,19 @@ export default function Hero({ onPlayIntro }) {
       </div>
 
       {person.heroPhoto && (
-        <img className={PHOTO_CLASS.trim()} src={person.heroPhoto} alt={person.heroPhotoAlt || `Portrait of ${person.displayName}`} loading="eager" draggable="false" onLoad={onPhotoLoad} />
+        <img
+          className={PHOTO_CLASS.trim()}
+          src={person.heroPhoto}
+          alt={person.heroPhotoAlt || `Portrait of ${person.displayName}`}
+          loading="eager"
+          draggable="false"
+          onLoad={onPhotoLoad}
+          onError={(e) => {
+            if (localPerson.heroPhoto && e.currentTarget.src !== localPerson.heroPhoto) {
+              e.currentTarget.src = localPerson.heroPhoto;
+            }
+          }}
+        />
       )}
     </section>
   );

@@ -2,15 +2,23 @@
 // already use (the same shape as the local data files), so the UI renders
 // identically whichever source the data came from.
 import { assetUrl } from '../services/api';
+import { person as localPerson } from './person';
 import { SECTION_IDS, profiles as localProfiles } from './site';
 import { story } from './story';
+
+const isRemoteProd = import.meta.env.PROD && !/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+const resolveAsset = (url, fallback = '') => {
+  if (!url) return fallback;
+  if (isRemoteProd && url.startsWith('/uploads/') && fallback) return fallback;
+  return assetUrl(url);
+};
 
 const range = (a, b) => (a && b ? `${a} – ${b}` : a || b || '');
 const list = (v) => (Array.isArray(v) ? v : []);
 
 function toPerson(p) {
   return {
-    heroPhoto: assetUrl(p.heroPhoto?.url),
+    heroPhoto: resolveAsset(p.heroPhoto?.url, localPerson.heroPhoto),
     heroPhotoAlt: p.heroPhoto?.alt || '',
     heroPhotoProcessed: p.heroPhotoProcessed ?? true,
     firstName: p.firstName || '',
@@ -24,8 +32,8 @@ function toPerson(p) {
     since: p.startYear || '',
     degree: p.degree || '',
     summary: p.summary || '',
-    portrait: assetUrl(p.aboutPhoto?.url),
-    resumeUrl: assetUrl(p.resumePdf),
+    portrait: resolveAsset(p.aboutPhoto?.url, localPerson.portrait),
+    resumeUrl: resolveAsset(p.resumePdf, localPerson.resumeUrl),
     location: p.location || '',
     email: p.email || '',
     phone: p.phone || '',
