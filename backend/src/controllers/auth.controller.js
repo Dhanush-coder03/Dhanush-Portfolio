@@ -17,8 +17,11 @@ export async function login(req, res) {
   const ok = await bcrypt.compare(password, user?.passwordHash || DUMMY_HASH);
   if (!user || !ok) throw new HttpError(401, 'Invalid email or password');
 
-  res.cookie(COOKIE_NAME, signToken(user), cookieOptions());
-  res.json({ user: publicUser(user) });
+  const token = signToken(user);
+  res.cookie(COOKIE_NAME, token, cookieOptions());
+  // Also returned for browsers that block the cookie as third-party (site and
+  // API on different domains); the admin sends it back as a Bearer header.
+  res.json({ user: publicUser(user), token });
 }
 
 export function logout(_req, res) {

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import { useScrollPosition } from '../hooks/useScrollPosition';
 import { useActiveSection } from '../hooks/useActiveSection';
-import { mailtoLink } from '../utils/links';
+import { OPEN_CONTACT_EVENT } from '../utils/links';
 import { usePortfolioData } from '../hooks/usePortfolioData';
 import Brand from './ui/Brand';
 import ProfileArt, { profileName } from './ui/ProfileArt';
@@ -15,7 +15,12 @@ export default function Navbar({ profile, onSwitchProfile }) {
   const IDS = useMemo(() => LINKS.map((l) => l.id), [LINKS]);
   // Desktop bar shows the main links; `more` links live in the menu
   const hasMore = LINKS.some((l) => l.more);
-  const LETS_BUILD = mailtoLink(person.email, "Let's build something");
+  // "Let's build" opens the contact form in the finale (name, email, phone, message)
+  const openContact = (e) => {
+    e.preventDefault();
+    setOpen(false);
+    window.dispatchEvent(new Event(OPEN_CONTACT_EVENT));
+  };
   const solid = useScrollPosition() > 24;
   const active = useActiveSection(IDS);
   const [open, setOpen] = useState(false);
@@ -73,7 +78,7 @@ export default function Navbar({ profile, onSwitchProfile }) {
       </nav>
 
       <div className="snav__right">
-        <a className="pill pill--small" href={LETS_BUILD}>
+        <a className="pill pill--small" href="#contact-form" onClick={openContact}>
           Let&apos;s build
         </a>
         <button type="button" className="snav__avatar" onClick={onSwitchProfile} aria-label={`Switch profile (watching as ${profileName(profile, person)})`}>
@@ -93,7 +98,7 @@ export default function Navbar({ profile, onSwitchProfile }) {
 
       <nav id="snav-drawer" className={`drawer ${open ? 'is-open' : ''}`} aria-label="All sections" hidden={!open}>
         <ul>{links(close)}</ul>
-        <a className="pill" href={LETS_BUILD} onClick={close}>
+        <a className="pill" href="#contact-form" onClick={openContact}>
           Let&apos;s build
         </a>
       </nav>

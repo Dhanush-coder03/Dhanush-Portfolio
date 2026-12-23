@@ -16,6 +16,30 @@ export class ApiError extends Error {
   }
 }
 
+// Admin session token. The httpOnly cookie is the main session, but when the
+// site and the API are on different domains (e.g. two *.onrender.com
+// addresses) Safari, iPhones, Brave and incognito windows block that cookie as
+// "third-party". The same token is then sent as an Authorization header.
+// sessionStorage: kept for this tab only, gone when it closes.
+const TOKEN_KEY = 'admin-session';
+export function setAuthToken(token) {
+  try {
+    if (token) sessionStorage.setItem(TOKEN_KEY, token);
+    else sessionStorage.removeItem(TOKEN_KEY);
+  } catch {
+    /* storage blocked: cookie only */
+  }
+}
+function authHeader(path) {
+  if (!path.startsWith('/admin') && !path.startsWith('/auth')) return {};
+  try {
+    const token = sessionStorage.getItem(TOKEN_KEY);
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  } catch {
+    return {};
+  }
+}
+
 // Fired when an admin request comes back 401 (session expired / signed out elsewhere)
 export const UNAUTHORIZED_EVENT = 'admin:unauthorized';
 
@@ -31,7 +55,7 @@ export async function api(path, { method = 'GET', body, signal, timeout = 0, not
     response = await fetch(API_URL + path, {
       method,
       credentials: 'include', // send the admin session cookie
-      headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+      headers: { ...(body !== undefined && { 'Content-Type': 'application/json' }), ...authHeader(path) },
       body: body !== undefined ? JSON.stringify(body) : undefined,
       signal: controller.signal,
     });
@@ -56,6 +80,7 @@ export function uploadWithProgress(path, formData, onProgress) {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', API_URL + path);
     xhr.withCredentials = true;
+    Object.entries(authHeader(path)).forEach(([k, v]) => xhr.setRequestHeader(k, v));
     xhr.responseType = 'json';
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress?.(Math.round((e.loaded / e.total) * 100));
     xhr.onload = () => {

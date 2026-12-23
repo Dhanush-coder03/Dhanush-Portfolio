@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FaPlay, FaRedo } from 'react-icons/fa';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { usePortfolioData } from '../../hooks/usePortfolioData';
 import { useInView } from '../../hooks/useInView';
 import Brand from '../ui/Brand';
 import ContactForm from '../ContactForm';
+import { OPEN_CONTACT_EVENT } from '../../utils/links';
 
 const HEADLINE = 'TO BE CONTINUED...';
 const YEAR = new Date().getFullYear();
@@ -25,6 +26,12 @@ export default function Finale({ onReplay }) {
     setFormOpen(true);
     setTimeout(() => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
   };
+
+  // The navbar's "Let's build" buttons open the form from anywhere on the page
+  useEffect(() => {
+    window.addEventListener(OPEN_CONTACT_EVENT, openContact);
+    return () => window.removeEventListener(OPEN_CONTACT_EVENT, openContact);
+  }, []);
 
   return (
     <footer id="finale" className={`finale ${inView ? 'is-in' : ''}`} ref={ref}>

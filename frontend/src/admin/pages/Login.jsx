@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
 import { FiEye, FiEyeOff, FiLock } from 'react-icons/fi';
 import { useAuth } from '../auth/AuthContext';
+import { WakingNote } from '../auth/RequireAuth';
 
 export default function Login() {
-  const { status, login } = useAuth();
+  const { status, login, slow } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from && location.state.from !== '/admin/login' ? location.state.from : '/admin';
@@ -28,7 +29,7 @@ export default function Login() {
     } catch (err) {
       setError(
         err.status === 0
-          ? 'Cannot reach the server. Is the backend running?'
+          ? 'Cannot reach the server. Please try again in a minute.'
           : err.details?.map((d) => d.message).join(' · ') || err.message,
       );
       setBusy(false);
@@ -85,6 +86,7 @@ export default function Login() {
         <button type="submit" className="adm-btn adm-btn--primary adm-btn--block" disabled={busy}>
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
+        {busy && slow && <WakingNote />}
         <a className="adm-login__back" href="/">
           ← Back to the site
         </a>

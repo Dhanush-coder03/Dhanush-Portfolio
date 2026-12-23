@@ -32,10 +32,15 @@ function writeCache(payload) {
   }
 }
 
+// Never make a visitor wait for the API: on a first visit the bundled local
+// files (same content the database was seeded with) render immediately, and
+// the live data replaces them when it arrives. On free hosting the API can
+// take ~30-60 s to wake up, which used to leave first-time visitors on the
+// loading skeleton.
 function initialState() {
   if (!hasApi) return { data: localData, source: 'local', status: 'ready' };
   const cached = readCache();
-  return cached ? { data: cached, source: 'cache', status: 'ready' } : { data: null, source: null, status: 'loading' };
+  return cached ? { data: cached, source: 'cache', status: 'ready' } : { data: localData, source: 'local', status: 'ready' };
 }
 
 export function PortfolioDataProvider({ children }) {
@@ -44,7 +49,8 @@ export function PortfolioDataProvider({ children }) {
   useEffect(() => {
     if (!hasApi) return undefined;
     const controller = new AbortController();
-    fetchAll({ signal: controller.signal })
+    // Generous timeout: nothing waits on it, and a waking server still answers
+    fetchAll({ signal: controller.signal, timeout: 60000 })
       .then((payload) => {
         const data = adaptApiData(payload); // throws if the payload is unusable
         writeCache(payload);

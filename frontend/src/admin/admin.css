@@ -297,7 +297,14 @@ body.is-admin::after {
   font-weight: 700;
   margin-bottom: 12px;
 }
+.adm-waking {
+  max-width: 36ch;
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
 .adm-center {
+  align-content: center;
   min-height: 100vh;
   display: grid;
   place-items: center;

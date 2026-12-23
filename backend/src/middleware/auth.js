@@ -29,9 +29,10 @@ export async function requireAdmin(req, _res, next) {
     throw new HttpError(403, 'Origin not allowed');
   }
 
-  // Cookie for the admin panel; Bearer header accepted for API tools (Postman, curl)
+  // Bearer header (admin panel when the cookie is blocked as third-party, or
+  // API tools like Postman/curl), else the httpOnly session cookie
   const header = req.get('authorization') || '';
-  const token = req.cookies?.[COOKIE_NAME] || (header.startsWith('Bearer ') ? header.slice(7) : '');
+  const token = (header.startsWith('Bearer ') ? header.slice(7) : '') || req.cookies?.[COOKIE_NAME] || '';
   if (!token) throw new HttpError(401, 'Please sign in');
 
   let payload;
