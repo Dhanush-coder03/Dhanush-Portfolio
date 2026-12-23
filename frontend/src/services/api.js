@@ -43,7 +43,28 @@ function authHeader(path) {
 // Fired when an admin request comes back 401 (session expired / signed out elsewhere)
 export const UNAUTHORIZED_EVENT = 'admin:unauthorized';
 
-export async function api(path, { method = 'GET', body, signal, timeout = 0, notifyUnauthorized = true } = {}) {
+// While a sleeping Render service boots, its proxy answers at once with
+// 502/503 (often without CORS headers, so fetch sees a network error) instead
+// of holding the request. With `wake`, keep retrying until `timeout` is used up.
+const WAKING_STATUS = new Set([0, 502, 503, 504]);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export async function api(path, opts = {}) {
+  if (!opts.wake || !opts.timeout) return request(path, opts);
+  const deadline = Date.now() + opts.timeout;
+  for (;;) {
+    const left = deadline - Date.now();
+    try {
+      return await request(path, { ...opts, timeout: left });
+    } catch (err) {
+      const timedOut = err.message === 'Request timed out';
+      if (timedOut || !WAKING_STATUS.has(err.status) || opts.signal?.aborted || deadline - Date.now() < 4000) throw err;
+      await sleep(3000);
+    }
+  }
+}
+
+async function request(path, { method = 'GET', body, signal, timeout = 0, notifyUnauthorized = true } = {}) {
   if (!hasApi) throw new ApiError(0, 'No API configured');
   const controller = new AbortController();
   const onAbort = () => controller.abort();

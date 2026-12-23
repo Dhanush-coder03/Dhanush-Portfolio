@@ -25,7 +25,7 @@ export function AuthProvider({ children }) {
     setState((s) => ({ ...s, status: 'checking' }));
     const timer = setTimeout(() => setSlow(true), SLOW_AFTER);
     try {
-      const { user } = await api('/auth/me', { notifyUnauthorized: false, timeout: WAKE_TIMEOUT });
+      const { user } = await api('/auth/me', { notifyUnauthorized: false, timeout: WAKE_TIMEOUT, wake: true });
       setState({ status: 'authed', user, error: '' });
     } catch (err) {
       if (err.status === 401) setAuthToken(null);
@@ -55,7 +55,7 @@ export function AuthProvider({ children }) {
   const login = useCallback(async (email, password) => {
     const timer = setTimeout(() => setSlow(true), SLOW_AFTER);
     try {
-      const { user, token } = await api('/auth/login', { method: 'POST', body: { email, password }, notifyUnauthorized: false, timeout: WAKE_TIMEOUT });
+      const { user, token } = await api('/auth/login', { method: 'POST', body: { email, password }, notifyUnauthorized: false, timeout: WAKE_TIMEOUT, wake: true });
       setAuthToken(token);
       setState({ status: 'authed', user, error: '' });
       return user;
